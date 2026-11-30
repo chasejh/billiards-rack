@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,14 +7,11 @@
     <link rel="icon" type="image/png" href="favicon.png?v=2">
     <link rel="stylesheet" href="style.css?v=3">
 </head>
-
 <body>
     <div id="billiards-table">
         <div class="ball cue-ball" data-ball-number="16"></div>
         <div id="rack"></div>
-
-        <button id="play-pause-btn"></button>
-
+        <button id="play-pause-btn" aria-label="Play or pause sequencer"></button>
         <div id="engine-toggle-container">
             <span>SAMPLES</span>
             <label class="switch">
@@ -24,81 +20,34 @@
             </label>
             <span>SYNTH</span>
         </div>
-
         <div id="bpm-control">
             <label for="bpm-input">TEMPO</label>
             <div id="bpm-inputs">
-                <input type="range" id="bpm-slider" min="0" max="1000" step="5" value="320"
-                    aria-label="Tempo slider" aria-valuetext="120 BPM">
-                <input type="number" id="bpm-input" min="40" max="250" step="1" value="120"
-                    aria-label="Tempo in beats per minute">
+                <input type="range" id="bpm-slider" min="0" max="1000" step="5" value="320" aria-label="Tempo slider" aria-valuetext="120 BPM">
+                <input type="number" id="bpm-input" min="40" max="250" step="1" value="120" aria-label="Tempo in beats per minute">
                 <span>BPM</span>
             </div>
         </div>
 
         <div class="sequencer-track-container">
-            <div class="track-controls">
-                <div class="track-label">
-                    <span>KICK</span>
-                    <video class="track-video" id="kick-video" src="videos/kick_pocket.mp4" muted playsinline loop
-                        preload="auto" aria-hidden="true"></video>
-                </div>
-                <input type="range" class="vol-slider" id="kick-vol" min="0" max="1" step="0.1" value="0.8">
-            </div>
-            <div class="sequencer-track" id="kick-sequencer-track"></div>
-            <button id="clear-kick-btn" class="clear-pattern-btn"></button>
+            <div class="track-controls"><div class="track-label"><span>KICK</span><video class="track-video" id="kick-video" src="videos/kick_pocket.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video></div><input type="range" class="vol-slider" id="kick-vol" min="0" max="1" step="0.1" value="0.8"></div>
+            <div class="sequencer-track" id="kick-sequencer-track"></div><button id="clear-kick-btn" class="clear-pattern-btn" aria-label="Clear kick pattern"></button>
         </div>
-
         <div class="sequencer-track-container">
-            <div class="track-controls">
-                <div class="track-label">
-                    <span>SNARE</span>
-                    <video class="track-video" id="snare-video" src="videos/snare_slap.mp4" muted playsinline loop
-                        preload="auto" aria-hidden="true"></video>
-                </div>
-                <input type="range" class="vol-slider" id="snare-vol" min="0" max="1" step="0.1" value="0.6">
-            </div>
-            <div class="sequencer-track" id="snare-sequencer-track"></div>
-            <button id="clear-snare-btn" class="clear-pattern-btn"></button>
+            <div class="track-controls"><div class="track-label"><span>SNARE</span><video class="track-video" id="snare-video" src="videos/snare_slap.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video></div><input type="range" class="vol-slider" id="snare-vol" min="0" max="1" step="0.1" value="0.6"></div>
+            <div class="sequencer-track" id="snare-sequencer-track"></div><button id="clear-snare-btn" class="clear-pattern-btn" aria-label="Clear snare pattern"></button>
         </div>
-
         <div class="sequencer-track-container">
-            <div class="track-controls">
-                <div class="track-label">
-                    <span>HI-HAT</span>
-                    <video class="track-video" id="hihat-video" src="videos/hihat_click.mp4" muted playsinline loop
-                        preload="auto" aria-hidden="true"></video>
-                </div>
-                <input type="range" class="vol-slider" id="hihat-vol" min="0" max="1" step="0.1" value="0.4">
-            </div>
-            <div class="sequencer-track" id="hihat-sequencer-track"></div>
-            <button id="clear-hihat-btn" class="clear-pattern-btn"></button>
+            <div class="track-controls"><div class="track-label"><span>HI-HAT</span><video class="track-video" id="hihat-video" src="videos/hihat_click.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video></div><input type="range" class="vol-slider" id="hihat-vol" min="0" max="1" step="0.1" value="0.4"></div>
+            <div class="sequencer-track" id="hihat-sequencer-track"></div><button id="clear-hihat-btn" class="clear-pattern-btn" aria-label="Clear hi-hat pattern"></button>
         </div>
-
         <div class="sequencer-track-container">
-            <div class="track-controls">
-                <div class="track-label">
-                    <span>CLAP</span>
-                    <video class="track-video" id="clap-video" src="videos/clap_cuehit.mp4" muted playsinline loop
-                        preload="auto" aria-hidden="true"></video>
-                </div>
-                <input type="range" class="vol-slider" id="clap-vol" min="0" max="1" step="0.1" value="0.5">
-            </div>
-            <div class="sequencer-track" id="clap-sequencer-track"></div>
-            <button id="clear-clap-btn" class="clear-pattern-btn"></button>
+            <div class="track-controls"><div class="track-label"><span>CLAP</span><video class="track-video" id="clap-video" src="videos/clap_cuehit.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video></div><input type="range" class="vol-slider" id="clap-vol" min="0" max="1" step="0.1" value="0.5"></div>
+            <div class="sequencer-track" id="clap-sequencer-track"></div><button id="clear-clap-btn" class="clear-pattern-btn" aria-label="Clear clap pattern"></button>
         </div>
-
         <div class="sequencer-track-container">
-            <div class="track-controls">
-                <div class="track-label">
-                    <span>CRASH</span>
-                    <video class="track-video" id="crash-video" src="videos/crash_break.mp4" muted playsinline loop
-                        preload="auto" aria-hidden="true"></video>
-                </div>
-                <input type="range" class="vol-slider" id="crash-vol" min="0" max="1" step="0.1" value="0.4">
-            </div>
-            <div class="sequencer-track" id="crash-sequencer-track"></div>
-            <button id="clear-crash-btn" class="clear-pattern-btn"></button>
+            <div class="track-controls"><div class="track-label"><span>CRASH</span><video class="track-video" id="crash-video" src="videos/crash_break.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video></div><input type="range" class="vol-slider" id="crash-vol" min="0" max="1" step="0.1" value="0.4"></div>
+            <div class="sequencer-track" id="crash-sequencer-track"></div><button id="clear-crash-btn" class="clear-pattern-btn" aria-label="Clear crash pattern"></button>
         </div>
 
         <div id="system-controls">
@@ -108,45 +57,14 @@
             <button id="export-btn">Export Beat</button>
         </div>
         <div class="signature">made with real billiards samples by <a href="https://www.jesschase.com/about">Jess Chase</a></div>
-        <ul class="socials" aria-label="Social Bar">
-            <li id="dataItem-mhxwqwry-comp-mhxwqwrf" class="O6KwRn"><a data-testid="linkElement"
-                    href="https://open.spotify.com/artist/1CbXtqHQ0rnhrOjxqKRyL4" target="_blank"
-                    rel="noreferrer noopener" class="oRtuWN" aria-label="Spotify"><img sizes="undefinedpx"
-                        srcset="https://static.wixstatic.com/media/11062b_e44dc14ec801433e81ba6501051ebba2~mv2.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_e44dc14ec801433e81ba6501051ebba2~mv2.png 1x, https://static.wixstatic.com/media/11062b_e44dc14ec801433e81ba6501051ebba2~mv2.png/v1/fill/w_40,h_40,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_e44dc14ec801433e81ba6501051ebba2~mv2.png 2x"
-                        id="img_1_comp-mhxwqwrf"
-                        src="https://static.wixstatic.com/media/11062b_e44dc14ec801433e81ba6501051ebba2~mv2.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_e44dc14ec801433e81ba6501051ebba2~mv2.png"
-                        alt="Spotify" style="object-fit:cover" class="YaS0jR Tj01hh"></a></li>
-            <li id="dataItem-mhxwqwry2-comp-mhxwqwrf" class="O6KwRn"><a data-testid="linkElement"
-                    href="https://music.apple.com/us/artist/jess-chase/1747558932" target="_blank"
-                    rel="noreferrer noopener" class="oRtuWN" aria-label="Apple Music"><img sizes="undefinedpx"
-                        srcset="https://static.wixstatic.com/media/11062b_4cf85f8d931c417280d993ecf42cadaf~mv2.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_4cf85f8d931c417280d993ecf42cadaf~mv2.png 1x, https://static.wixstatic.com/media/11062b_4cf85f8d931c417280d993ecf42cadaf~mv2.png/v1/fill/w_40,h_40,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_4cf85f8d931c417280d993ecf42cadaf~mv2.png 2x"
-                        id="img_2_comp-mhxwqwrf"
-                        src="https://static.wixstatic.com/media/11062b_4cf85f8d931c417280d993ecf42cadaf~mv2.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_4cf85f8d931c417280d993ecf42cadaf~mv2.png"
-                        alt="Apple Music" style="object-fit:cover" class="YaS0jR Tj01hh"></a></li>
-            <li id="dataItem-mhxwqwrz-comp-mhxwqwrf" class="O6KwRn"><a data-testid="linkElement"
-                    href="http://tiktok.com/@jessicachase" target="_blank" rel="noreferrer noopener" class="oRtuWN"
-                    aria-label="TikTok"><img sizes="undefinedpx"
-                        srcset="https://static.wixstatic.com/media/11062b_ad1a1e62a5bb45c7835a3ec11d5188f2~mv2.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_ad1a1e62a5bb45c7835a3ec11d5188f2~mv2.png 1x, https://static.wixstatic.com/media/11062b_ad1a1e62a5bb45c7835a3ec11d5188f2~mv2.png/v1/fill/w_40,h_40,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_ad1a1e62a5bb45c7835a3ec11d5188f2~mv2.png 2x"
-                        id="img_3_comp-mhxwqwrf"
-                        src="https://static.wixstatic.com/media/11062b_ad1a1e62a5bb45c7835a3ec11d5188f2~mv2.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_ad1a1e62a5bb45c7835a3ec11d5188f2~mv2.png"
-                        alt="TikTok" style="object-fit:cover" class="YaS0jR Tj01hh"></a></li>
-            <li id="dataItem-mhxwqwrz1-comp-mhxwqwrf" class="O6KwRn"><a data-testid="linkElement"
-                    href="https://www.youtube.com/@jess_chase" target="_blank" rel="noreferrer noopener" class="oRtuWN"
-                    aria-label="Youtube"><img sizes="undefinedpx"
-                        srcset="https://static.wixstatic.com/media/11062b_f67ec9c36d8a431eabf904a991d9647f~mv2.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_f67ec9c36d8a431eabf904a991d9647f~mv2.png 1x, https://static.wixstatic.com/media/11062b_f67ec9c36d8a431eabf904a991d9647f~mv2.png/v1/fill/w_40,h_40,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_f67ec9c36d8a431eabf904a991d9647f~mv2.png 2x"
-                        id="img_4_comp-mhxwqwrf"
-                        src="https://static.wixstatic.com/media/11062b_f67ec9c36d8a431eabf904a991d9647f~mv2.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_f67ec9c36d8a431eabf904a991d9647f~mv2.png"
-                        alt="Youtube" style="object-fit:cover" class="YaS0jR Tj01hh"></a></li>
-            <li id="dataItem-mhxwqwrz3-comp-mhxwqwrf" class="O6KwRn"><a data-testid="linkElement"
-                    href="https://www.instagram.com/jesschase.wav" target="_blank" rel="noreferrer noopener"
-                    class="oRtuWN" aria-label="Instagram"><img sizes="undefinedpx"
-                        srcset="https://static.wixstatic.com/media/11062b_6e9638ad803e4099a6116eb750b5a584~mv2.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_6e9638ad803e4099a6116eb750b5a584~mv2.png 1x, https://static.wixstatic.com/media/11062b_6e9638ad803e4099a6116eb750b5a584~mv2.png/v1/fill/w_40,h_40,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_6e9638ad803e4099a6116eb750b5a584~mv2.png 2x"
-                        id="img_5_comp-mhxwqwrf"
-                        src="https://static.wixstatic.com/media/11062b_6e9638ad803e4099a6116eb750b5a584~mv2.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_6e9638ad803e4099a6116eb750b5a584~mv2.png"
-                        alt="Instagram" style="object-fit:cover" class="YaS0jR Tj01hh"></a></li>
+        <ul class="socials" aria-label="Social links">
+            <li><a href="https://open.spotify.com/artist/1CbXtqHQ0rnhrOjxqKRyL4" target="_blank" rel="noreferrer noopener">Spotify</a></li>
+            <li><a href="https://music.apple.com/us/artist/jess-chase/1747558932" target="_blank" rel="noreferrer noopener">Apple Music</a></li>
+            <li><a href="https://www.youtube.com/@jess_chase" target="_blank" rel="noreferrer noopener">YouTube</a></li>
+            <li><a href="https://www.instagram.com/jesschase.wav" target="_blank" rel="noreferrer noopener">Instagram</a></li>
         </ul>
     </div>
     <script src="script.js?v=2"></script>
+    <script src="enhancements.js?v=1"></script>
 </body>
-
 </html>
