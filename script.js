@@ -7,11 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const exportBtn = document.getElementById('export-btn');
     
     const tracks = {
-        kick: { el: document.getElementById('kick-sequencer-track'), clear: document.getElementById('clear-kick-btn'), volEl: document.getElementById('kick-vol'), pads: [], state: Array(16).fill(false), gain: null, buffer: null },
-        snare: { el: document.getElementById('snare-sequencer-track'), clear: document.getElementById('clear-snare-btn'), volEl: document.getElementById('snare-vol'), pads: [], state: Array(16).fill(false), gain: null, buffer: null },
-        hihat: { el: document.getElementById('hihat-sequencer-track'), clear: document.getElementById('clear-hihat-btn'), volEl: document.getElementById('hihat-vol'), pads: [], state: Array(16).fill(false), gain: null, buffer: null },
-        clap: { el: document.getElementById('clap-sequencer-track'), clear: document.getElementById('clear-clap-btn'), volEl: document.getElementById('clap-vol'), pads: [], state: Array(16).fill(false), gain: null, buffer: null },
-        crash: { el: document.getElementById('crash-sequencer-track'), clear: document.getElementById('clear-crash-btn'), volEl: document.getElementById('crash-vol'), pads: [], state: Array(16).fill(false), gain: null, buffer: null }
+        kick: { el: document.getElementById('kick-sequencer-track'), clear: document.getElementById('clear-kick-btn'), volEl: document.getElementById('kick-vol'), video: document.getElementById('kick-video'), pads: [], state: Array(16).fill(false), gain: null, buffer: null },
+        snare: { el: document.getElementById('snare-sequencer-track'), clear: document.getElementById('clear-snare-btn'), volEl: document.getElementById('snare-vol'), video: document.getElementById('snare-video'), pads: [], state: Array(16).fill(false), gain: null, buffer: null },
+        hihat: { el: document.getElementById('hihat-sequencer-track'), clear: document.getElementById('clear-hihat-btn'), volEl: document.getElementById('hihat-vol'), video: document.getElementById('hihat-video'), pads: [], state: Array(16).fill(false), gain: null, buffer: null },
+        clap: { el: document.getElementById('clap-sequencer-track'), clear: document.getElementById('clear-clap-btn'), volEl: document.getElementById('clap-vol'), video: document.getElementById('clap-video'), pads: [], state: Array(16).fill(false), gain: null, buffer: null },
+        crash: { el: document.getElementById('crash-sequencer-track'), clear: document.getElementById('clear-crash-btn'), volEl: document.getElementById('crash-vol'), video: document.getElementById('crash-video'), pads: [], state: Array(16).fill(false), gain: null, buffer: null }
     };
 
     const sampleMap = {
@@ -21,6 +21,18 @@ document.addEventListener('DOMContentLoaded', () => {
         clap: 'samples/clap_cuehit.wav',
         crash: 'samples/crash_break.wav'
     };
+    const sampleRequests = Object.fromEntries(Object.entries(sampleMap).map(([key, url]) => [
+        key,
+        fetch(url).then(response => {
+            if (!response.ok) {
+                throw new Error(`Sample request failed (${response.status}): ${url}`);
+            }
+            return response.arrayBuffer();
+        }).catch(error => {
+            console.error(`Failed to preload sample for ${key}.`, error);
+            return null;
+        })
+    ]));
 
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     let audioCtx = null;
@@ -28,14 +40,45 @@ document.addEventListener('DOMContentLoaded', () => {
     let audioStarting = false;
     let currentStep = 1; 
     let allBalls = []; 
-    let tempo = 60000 / 250 / 4;
+    let tempo = 60000 / 120 / 4;
+    const bpmSliderStops = [
+        { position: 0, bpm: 40 },
+        { position: 0.1, bpm: 80 },
+        { position: 0.65, bpm: 180 },
+        { position: 1, bpm: 250 }
+    ];
+
+    function bpmFromSliderPosition(position) {
+        for (let i = 1; i < bpmSliderStops.length; i++) {
+            const lower = bpmSliderStops[i - 1];
+            const upper = bpmSliderStops[i];
+            if (position <= upper.position) {
+                const progress = (position - lower.position) / (upper.position - lower.position);
+                return Math.round(lower.bpm + progress * (upper.bpm - lower.bpm));
+            }
+        }
+        return bpmSliderStops[bpmSliderStops.length - 1].bpm;
+    }
+
+    function sliderPositionFromBpm(bpm) {
+        for (let i = 1; i < bpmSliderStops.length; i++) {
+            const lower = bpmSliderStops[i - 1];
+            const upper = bpmSliderStops[i];
+            if (bpm <= upper.bpm) {
+                const progress = (bpm - lower.bpm) / (upper.bpm - lower.bpm);
+                return Math.round((lower.position + progress * (upper.position - lower.position)) * 1000);
+            }
+        }
+        return 1000;
+    }
 
     function setBpm(value, preserveInput = false) {
         const parsedBpm = Number(value);
         const bpm = Number.isFinite(parsedBpm)
-            ? Math.min(Number(bpmSlider.max), Math.max(Number(bpmSlider.min), Math.round(parsedBpm)))
-            : Number(bpmSlider.value);
-        bpmSlider.value = bpm;
+            ? Math.min(250, Math.max(40, Math.round(parsedBpm)))
+            : Number(bpmInput.value);
+        bpmSlider.value = sliderPositionFromBpm(bpm);
+        bpmSlider.setAttribute('aria-valuetext', `${bpm} BPM`);
         if (!preserveInput) bpmInput.value = bpm;
         tempo = 60000 / bpm / 4;
         if (sequenceInterval) {
@@ -44,13 +87,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- Sample Loading Logic ---
-    async function loadSample(url) {
-        const response = await fetch(url);
-        if (!response.ok) {
-            throw new Error(`Sample request failed (${response.status}): ${url}`);
-        }
-        const arrayBuffer = await response.arrayBuffer();
+    // Load samples
+    async function loadSample(key) {
+        const arrayBuffer = await sampleRequests[key];
+        if (!arrayBuffer) return null;
         return await audioCtx.decodeAudioData(arrayBuffer);
     }
 
@@ -88,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         await Promise.all(Object.keys(tracks).map(async (key) => {
             if (!tracks[key].buffer) {
                 try {
-                    tracks[key].buffer = await loadSample(sampleMap[key]);
+                    tracks[key].buffer = await loadSample(key);
                 } catch (error) {
                     console.error(`Failed to load sample for ${key}.`, error);
                 }
@@ -96,15 +136,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }));
     }
 
-    function playSample(key) {
+    function playSample(key, when) {
         if (!tracks[key].buffer) return;
         const source = audioCtx.createBufferSource();
         source.buffer = tracks[key].buffer;
         source.connect(tracks[key].gain);
-        source.start(0);
+        source.start(when);
     }
 
-    // --- Audio Synthesis Engines (The fallback) ---
+    // Drum Synth, no samples needed
     function playKickSynth(context = audioCtx, destination = tracks.kick.gain, when = context.currentTime) {
         const osc = context.createOscillator();
         const gain = context.createGain();
@@ -178,17 +218,30 @@ document.addEventListener('DOMContentLoaded', () => {
         noise.start(now);
     }
 
-    // --- Master Trigger ---
-    function triggerSound(key) {
+    // Trigger sound based on engine toggle
+    function triggerSound(key, when) {
         if (engineToggle.checked) {
-            if (key === 'kick') playKickSynth();
-            if (key === 'snare') playSnareSynth();
-            if (key === 'hihat') playHiHatSynth();
-            if (key === 'clap') playClapSynth();
-            if (key === 'crash') playCrashSynth();
+            synthEngines[key](audioCtx, tracks[key].gain, when);
         } else {
-            playSample(key);
+            playSample(key, when);
         }
+    }
+
+    function playTrackVideo(key) {
+        const video = tracks[key].video;
+        video.currentTime = 0;
+        video.play().catch(error => {
+            if (error.name !== 'AbortError') {
+                console.error(`Unable to play the ${key} video.`, error);
+            }
+        });
+    }
+
+    function stopTrackVideos() {
+        Object.values(tracks).forEach(({ video }) => {
+            video.pause();
+            video.currentTime = 0;
+        });
     }
 
     const synthEngines = {
@@ -317,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- Rack Generation ---
+    // Rack buttons
     const rackStructure = [[1], [2, 3], [4, 8, 5], [6, 7, 9, 10], [11, 12, 13, 14, 15]];
     let rowY = 0;
     rackStructure.forEach((row) => {
@@ -339,7 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
     allBalls.push(cueBall);
     allBalls.sort((a, b) => (parseInt(a.dataset.num || 16)) - (parseInt(b.dataset.num || 16)));
 
-    // --- Track Setup ---
+    // Sequencer
     Object.keys(tracks).forEach(key => {
         for (let i = 1; i <= 16; i++) {
             const pad = document.createElement('div');
@@ -359,10 +412,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- Engine ---
+    // Audio engine and sequencer logic
     function advanceSequencer() {
         const idx = currentStep - 1;
         const prevIdx = (currentStep - 2 + 16) % 16;
+        const soundTime = audioCtx.currentTime + 0.03;
         allBalls[prevIdx].classList.remove('active-step');
         Object.values(tracks).forEach(t => {
             t.pads[prevIdx].classList.remove('active-step');
@@ -370,11 +424,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         allBalls[idx].classList.add('active-step');
 
-        if (tracks.kick.state[idx]) triggerSound('kick');
-        if (tracks.snare.state[idx]) triggerSound('snare');
-        if (tracks.hihat.state[idx]) triggerSound('hihat');
-        if (tracks.clap.state[idx]) triggerSound('clap');
-        if (tracks.crash.state[idx]) triggerSound('crash');
+        Object.entries(tracks).forEach(([key, track]) => {
+            if (track.state[idx]) {
+                triggerSound(key, soundTime);
+                playTrackVideo(key);
+            }
+        });
 
         currentStep = (currentStep % 16) + 1;
     }
@@ -384,6 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
             clearInterval(sequenceInterval);
             sequenceInterval = null;
             playPauseBtn.classList.remove('sequencer-running');
+            stopTrackVideos();
             allBalls.forEach(b => b.classList.remove('active-step'));
             Object.values(tracks).forEach(t => t.pads.forEach(p => p.classList.remove('active-step')));
             currentStep = 1;
@@ -411,12 +467,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    bpmSlider.addEventListener('input', () => setBpm(bpmSlider.value));
+    bpmSlider.addEventListener('input', () => {
+        setBpm(bpmFromSliderPosition(Number(bpmSlider.value) / 1000));
+    });
     bpmInput.addEventListener('input', () => {
         if (bpmInput.value !== '' && bpmInput.validity.valid) setBpm(bpmInput.value, true);
     });
     bpmInput.addEventListener('change', () => {
-        setBpm(bpmInput.value === '' ? bpmSlider.value : bpmInput.value);
+        setBpm(bpmInput.value === ''
+            ? bpmFromSliderPosition(Number(bpmSlider.value) / 1000)
+            : bpmInput.value);
     });
     bpmInput.addEventListener('keydown', (event) => {
         if (event.key === 'Enter') bpmInput.blur();
@@ -456,9 +516,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- Default Pattern ---
+    // Default pattern (sick beat)
     function applyPattern(data) {
-        setBpm(data.bpm || bpmSlider.value);
+        setBpm(data.bpm ?? Number(bpmInput.value));
         Object.keys(tracks).forEach(key => {
             if (Array.isArray(data[key])) {
                 tracks[key].state = data[key].slice();
@@ -488,6 +548,6 @@ document.addEventListener('DOMContentLoaded', () => {
         applyPattern(defaultPattern);
     } else {
         const savedPattern = JSON.parse(localStorage.getItem('billiardsPatternFinal'));
-        setBpm(savedPattern.bpm || bpmSlider.value);
+        setBpm(savedPattern.bpm ?? Number(bpmInput.value));
     }
 });

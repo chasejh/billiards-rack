@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Billiards Master Sequencer</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png?v=2">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
@@ -27,9 +28,9 @@
         <div id="bpm-control">
             <label for="bpm-input">TEMPO</label>
             <div id="bpm-inputs">
-                <input type="range" id="bpm-slider" min="40" max="300" step="1" value="250"
-                    aria-label="Tempo slider">
-                <input type="number" id="bpm-input" min="40" max="300" step="1" value="250"
+                <input type="range" id="bpm-slider" min="0" max="1000" step="5" value="320"
+                    aria-label="Tempo slider" aria-valuetext="120 BPM">
+                <input type="number" id="bpm-input" min="40" max="250" step="1" value="120"
                     aria-label="Tempo in beats per minute">
                 <span>BPM</span>
             </div>
@@ -37,8 +38,12 @@
 
         <div class="sequencer-track-container">
             <div class="track-controls">
-                <div class="track-label">KICK</div><input type="range" class="vol-slider" id="kick-vol" min="0" max="1"
-                    step="0.1" value="0.8">
+                <div class="track-label">
+                    <span>KICK</span>
+                    <video class="track-video" id="kick-video" src="videos/kick_pocket.mp4" muted playsinline loop
+                        preload="auto" aria-hidden="true"></video>
+                </div>
+                <input type="range" class="vol-slider" id="kick-vol" min="0" max="1" step="0.1" value="0.8">
             </div>
             <div class="sequencer-track" id="kick-sequencer-track"></div>
             <button id="clear-kick-btn" class="clear-pattern-btn"></button>
@@ -46,8 +51,12 @@
 
         <div class="sequencer-track-container">
             <div class="track-controls">
-                <div class="track-label">SNARE</div><input type="range" class="vol-slider" id="snare-vol" min="0"
-                    max="1" step="0.1" value="0.6">
+                <div class="track-label">
+                    <span>SNARE</span>
+                    <video class="track-video" id="snare-video" src="videos/snare_slap.mp4" muted playsinline loop
+                        preload="auto" aria-hidden="true"></video>
+                </div>
+                <input type="range" class="vol-slider" id="snare-vol" min="0" max="1" step="0.1" value="0.6">
             </div>
             <div class="sequencer-track" id="snare-sequencer-track"></div>
             <button id="clear-snare-btn" class="clear-pattern-btn"></button>
@@ -55,8 +64,12 @@
 
         <div class="sequencer-track-container">
             <div class="track-controls">
-                <div class="track-label">HI-HAT</div><input type="range" class="vol-slider" id="hihat-vol" min="0"
-                    max="1" step="0.1" value="0.4">
+                <div class="track-label">
+                    <span>HI-HAT</span>
+                    <video class="track-video" id="hihat-video" src="videos/hihat_click.mp4" muted playsinline loop
+                        preload="auto" aria-hidden="true"></video>
+                </div>
+                <input type="range" class="vol-slider" id="hihat-vol" min="0" max="1" step="0.1" value="0.4">
             </div>
             <div class="sequencer-track" id="hihat-sequencer-track"></div>
             <button id="clear-hihat-btn" class="clear-pattern-btn"></button>
@@ -64,8 +77,12 @@
 
         <div class="sequencer-track-container">
             <div class="track-controls">
-                <div class="track-label">CLAP</div><input type="range" class="vol-slider" id="clap-vol" min="0" max="1"
-                    step="0.1" value="0.5">
+                <div class="track-label">
+                    <span>CLAP</span>
+                    <video class="track-video" id="clap-video" src="videos/clap_cuehit.mp4" muted playsinline loop
+                        preload="auto" aria-hidden="true"></video>
+                </div>
+                <input type="range" class="vol-slider" id="clap-vol" min="0" max="1" step="0.1" value="0.5">
             </div>
             <div class="sequencer-track" id="clap-sequencer-track"></div>
             <button id="clear-clap-btn" class="clear-pattern-btn"></button>
@@ -73,8 +90,12 @@
 
         <div class="sequencer-track-container">
             <div class="track-controls">
-                <div class="track-label">CRASH</div><input type="range" class="vol-slider" id="crash-vol" min="0"
-                    max="1" step="0.1" value="0.4">
+                <div class="track-label">
+                    <span>CRASH</span>
+                    <video class="track-video" id="crash-video" src="videos/crash_break.mp4" muted playsinline loop
+                        preload="auto" aria-hidden="true"></video>
+                </div>
+                <input type="range" class="vol-slider" id="crash-vol" min="0" max="1" step="0.1" value="0.4">
             </div>
             <div class="sequencer-track" id="crash-sequencer-track"></div>
             <button id="clear-crash-btn" class="clear-pattern-btn"></button>
@@ -125,7 +146,7 @@
                         alt="Instagram" style="object-fit:cover" class="YaS0jR Tj01hh"></a></li>
         </ul>
     </div>
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 
 </html>
