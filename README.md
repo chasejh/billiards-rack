@@ -15,7 +15,7 @@ no build step or package dependencies.
 [**Crash**](samples/crash_break.wav): the first break of the game.
 
 ## Demo
-* Here's an old demo and backstory when I first made it, [watch on TikTok](https://www.tiktok.com/@jessicachase/video/7614576129961102622)).
+* Here's an old demo and backstory when I first made it, [watch on TikTok](https://www.tiktok.com/@jessicachase/video/7614576129961102622).
 
 * A really cool guy named Sam C made [this walkthrough on Instagram](https://www.instagram.com/p/DgF7cJ5xqe0/).
 
